@@ -4,6 +4,17 @@ import { useRef, useState, useEffect } from 'react';
 import Footer from '../Footer';
 import { SUBJECTS, Subject } from '../../data/studyData';
 
+const renderFormattedText = (text: string | undefined) => {
+  if (!text) return null;
+  const parts = text.split(/(\*\*.*?\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={i} className="font-bold text-slate-900">{part.slice(2, -2)}</strong>;
+    }
+    return part;
+  });
+};
+
 interface SubjectDetailOverlayProps {
   selectedSubject: Subject;
   onClose: () => void;
@@ -216,7 +227,7 @@ export const SubjectDetailOverlay = ({
                 ) : (
                   <div className="relative pl-8 py-2">
                     <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-blue-400 via-purple-400 to-pink-400 rounded-full"></div>
-                    <p className="font-display italic text-3xl text-slate-700 leading-relaxed">"{selectedSubject.quote}"</p>
+                    <p className="font-display italic text-3xl text-slate-700 leading-relaxed">"{renderFormattedText(selectedSubject.quote)}"</p>
                   </div>
                 )}
               </div>
@@ -262,7 +273,7 @@ export const SubjectDetailOverlay = ({
                         <Lightbulb size={24} strokeWidth={1.5} className="hover:drop-shadow-[0_0_12px_currentColor] transition-all duration-300" />
                         <h3 className="font-headline text-2xl font-bold text-slate-900">{selectedSubject.insightsTitle || 'Insights'}</h3>
                       </div>
-                      <p className="font-sans text-lg text-slate-600 leading-relaxed">{selectedSubject.insights}</p>
+                      <p className="font-sans text-lg text-slate-600 leading-relaxed">{renderFormattedText(selectedSubject.insights)}</p>
                     </section>
 
                     <section className="relative z-10">
@@ -270,7 +281,7 @@ export const SubjectDetailOverlay = ({
                         <Target size={24} strokeWidth={1.5} className="hover:drop-shadow-[0_0_12px_currentColor] transition-all duration-300" />
                         <h3 className="font-headline text-2xl font-bold text-slate-900">{selectedSubject.practiceTitle || 'Practice'}</h3>
                       </div>
-                      <p className="font-sans text-lg text-slate-600 leading-relaxed">{selectedSubject.practice}</p>
+                      <p className="font-sans text-lg text-slate-600 leading-relaxed">{renderFormattedText(selectedSubject.practice)}</p>
                     </section>
 
                     {selectedSubject.visionTitle && (
@@ -281,10 +292,10 @@ export const SubjectDetailOverlay = ({
                         </div>
                         {selectedSubject.isCreativeWork ? (
                           <p className="font-sans text-lg text-slate-600 leading-relaxed">
-                            {selectedSubject.vision}
+                            {renderFormattedText(selectedSubject.vision)}
                           </p>
                         ) : (
-                          <p className="font-sans text-lg text-slate-600 leading-relaxed">{selectedSubject.vision}</p>
+                          <p className="font-sans text-lg text-slate-600 leading-relaxed">{renderFormattedText(selectedSubject.vision)}</p>
                         )}
                       </section>
                     )}

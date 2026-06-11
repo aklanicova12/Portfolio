@@ -81,6 +81,18 @@ export const SUBJECTS = [
     applicationTitle: 'Aplikace v praxi',
     application: '„Kladu velký důraz na práci s tichem – jako aktivní a rychlá lektorka jsem si uvědomila, že musím žákům dopřát dostatek času na promyšlení odpovědí.“',
     isEffectiveTeaching: true
+  },
+  {
+    id: 'portfoliovy-seminar',
+    title: 'Portfoliový seminář',
+    tags: ['WEB CODING', 'UX & AI', 'DIGITAL PORTFOLIO'],
+    insightsTitle: 'Insights',
+    insights: 'Tvorba vlastního portfolia a **kódování webu** pro mě představovaly obrovskou výzvu. Proces to byl náročný a hardwarově i softwarově těžký, ale právě to mě **posunulo skokově dopředu**. Naučila jsem se efektivněji propojovat principy **UX designu s možnostmi umělé inteligence**, což mi otevřelo zcela nové obzory v tom, jak přistupovat k digitální tvorbě a jak pracovat s nástroji, které mám k dispozici.',
+    practiceTitle: 'Practice',
+    practice: 'Během sepisování obsahu jsem si naplno uvědomila, **kolik věcí jsem již dokázala a úspěšně absolvovala**. Strach z toho, že nebudu mít portfolio čím naplnit, vystřídala jistota. Vzhledem k tomu, že jde o kontinuální prezentaci mé práce, vnímám to jako závazek k **udržení vysokého standardu** a neustálému rozvoji. Blížící se obhajoba na konci studia sice vytváří přirozený tlak, ale ten mě motivuje k tomu, aby byla výsledná stránka skutečně reprezentativní. Tento předmět mě navíc konečně donutil realizovat dlouhodobý cíl – naučit se tvořit vlastní webové stránky.',
+    visionTitle: 'Vision',
+    vision: 'Tento předmět mi přinesl i nečekaný impuls v podobě **výběru tématu magisterské práce**. Zapojila jsem se do velmi zajímavého projektu, ze kterého mám sice zdravý respekt, ale nesmírně se na něj těším. Věřím, že moje diplomová práce nebude jen akademickým cvičením s literaturou, ale bude mít **dvojí efekt: hluboký rozvoj mých kompetencí a reálný, hmatatelný dopad v praxi**.',
+    quote: 'Tvorba portfolia pro mě byla obrovskou technologickou výzvou, ale především zrcadlem, které mi ukázalo, kolik toho už mám za sebou a jaký reálný dopad může mít má práce.'
   }
 ];
 
