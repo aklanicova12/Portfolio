@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, BookOpen } from 'lucide-react';
 import Footer from '../Footer';
 import { SUBJECTS, Subject } from '../../data/studyData';
 
@@ -41,14 +41,42 @@ export const SubjectGrid = ({ onBack, onSelectSubject }: SubjectGridProps) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
               onClick={() => onSelectSubject(subject)}
-              className="group bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-8 hover:bg-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer flex flex-col h-full"
+              className="group bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-8 hover:bg-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer flex flex-col h-full justify-between"
             >
               <div className="mb-6">
                 <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-sans uppercase tracking-wider text-white/80 mb-4">
                   {subject.tags[0]}
                 </span>
-                <h3 className="font-headline text-2xl font-bold text-white leading-tight">{subject.title}</h3>
+                <h3 className="font-headline text-2xl font-bold text-white leading-tight mb-4">{subject.title}</h3>
+
+                {/* Book Inspiration Preview */}
+                {subject.bookInspiration && (
+                  <div className="mt-4 relative p-4 rounded-2xl bg-white/5 border border-white/10 overflow-hidden flex gap-4 items-center group-hover:bg-white/10 group-hover:border-white/20 transition-all duration-300">
+                    <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-orange-500/5 pointer-events-none"></div>
+                    <div className="w-12 h-16 relative perspective-1000 flex-shrink-0">
+                      <div className="absolute inset-0 bg-black/40 blur-sm transform translate-y-1 translate-x-1 rounded-sm"></div>
+                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-r from-amber-700 to-amber-600 rounded-l-sm transform -skew-y-12 origin-right"></div>
+                      <div className="absolute inset-0 bg-gradient-to-br from-amber-400 to-orange-500 rounded-r-sm rounded-l-[1px] shadow-inner overflow-hidden border border-amber-300/40">
+                        <div className="flex items-center justify-center h-full">
+                          <BookOpen size={18} className="text-white/95" strokeWidth={1.5} />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[9px] font-sans uppercase tracking-widest text-amber-400 font-bold mb-0.5">
+                        {subject.bookInspiration.context}
+                      </p>
+                      <h4 className="font-headline text-xs font-bold text-white truncate">
+                        {subject.bookInspiration.title}
+                      </h4>
+                      <p className="font-sans text-[10px] text-white/50 truncate">
+                        {subject.bookInspiration.author}
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
+
               <div className="mt-auto pt-6 border-t border-white/10 flex items-center justify-between text-white/40 group-hover:text-white/80 transition-colors">
                 <span className="text-sm font-sans">View Reflection</span>
                 <ArrowLeft size={16} className="rotate-180" />
@@ -61,3 +89,4 @@ export const SubjectGrid = ({ onBack, onSelectSubject }: SubjectGridProps) => {
     </motion.div>
   );
 };
+
