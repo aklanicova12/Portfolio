@@ -4,7 +4,7 @@ import { BackgroundParticles } from './BackgroundParticles';
 import { HOTSPOTS, Hotspot } from '../../data/studyData';
 
 interface SemesterSelectionProps {
-  onSetView: (view: 'balloons' | 'semester1', id?: string) => void;
+  onSetView: (view: 'balloons' | 'semester', id?: string) => void;
 }
 
 export const SemesterSelection = ({ onSetView }: SemesterSelectionProps) => {
@@ -37,7 +37,7 @@ export const SemesterSelection = ({ onSetView }: SemesterSelectionProps) => {
                 ease: "easeInOut",
                 delay: spot.delay
               }}
-              onClick={() => !spot.isLocked && onSetView('semester1', spot.id)}
+              onClick={() => !spot.isLocked && onSetView('semester', spot.id)}
             >
               {/* Lens Structure & Frame */}
               <div className={`absolute inset-0 rounded-[2.5rem] border-[4px] border-slate-950 bg-white/10 backdrop-blur-xl shadow-2xl overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.25,1,0.5,1)] ${!spot.isLocked

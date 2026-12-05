@@ -1,6 +1,65 @@
-export const SUBJECTS = [
+export interface SubjectArticle {
+  title: string;
+  subtitle: string;
+  url: string;
+  isMasterpiece?: boolean;
+}
+
+export interface BookInspiration {
+  title: string;
+  author: string;
+  context: string;
+}
+
+export interface Takeaway {
+  title: string;
+  description: string;
+}
+
+export type SemesterId = 'semestr-1' | 'semestr-2' | 'semestr-3' | 'semestr-4';
+
+export interface Subject {
+  id: string;
+  semester: SemesterId;
+  code?: string;
+  title: string;
+  tags: string[];
+  insightsTitle?: string;
+  insights?: string;
+  practiceTitle?: string;
+  practice?: string;
+  visionTitle?: string;
+  vision?: string;
+  quote?: string;
+  isIskm06?: boolean;
+  isCreativeWork?: boolean;
+  isInfoBehavior?: boolean;
+  isDesignManagement?: boolean;
+  isEffectiveTeaching?: boolean;
+  isPlaceholder?: boolean;
+  articles?: SubjectArticle[];
+  bookInspiration?: BookInspiration;
+  aiQuoteTitle?: string;
+  feelingsTitle?: string;
+  feelings?: string;
+  takeaways?: Takeaway[];
+  applicationTitle?: string;
+  application?: string;
+}
+
+export interface Hotspot {
+  id: SemesterId;
+  letter: string;
+  label: string;
+  title: string;
+  delay: number;
+  isLocked: boolean;
+}
+
+export const SUBJECTS: Subject[] = [
   {
     id: 'ucici-se-spolecnost',
+    semester: 'semestr-1',
     title: 'Učící se společnost',
     tags: ['EDTech', 'Systemic Change', 'Digital Evolution'],
     insightsTitle: 'Insights',
@@ -22,6 +81,7 @@ export const SUBJECTS = [
   },
   {
     id: 'kreativni-prace-s-informacemi',
+    semester: 'semestr-1',
     title: 'Kreativní práce s informacemi',
     tags: ['Journaling', 'Inspiration'],
     insightsTitle: 'Sebepoznání a práce s daty',
@@ -35,6 +95,7 @@ export const SUBJECTS = [
   },
   {
     id: 'informacni-chovani',
+    semester: 'semestr-1',
     title: 'Informační chování',
     tags: ['Academic writing', 'Research', 'Mapping'],
     insightsTitle: 'Nové dovednosti',
@@ -48,6 +109,7 @@ export const SUBJECTS = [
   },
   {
     id: 'design-management',
+    semester: 'semestr-1',
     title: 'Design management a leadership masterclass',
     tags: ['Leadership', 'Design Thinking', 'AI Ethics'],
     insightsTitle: 'Teorie a realita',
@@ -66,6 +128,7 @@ export const SUBJECTS = [
   },
   {
     id: 'praktikum-lektora',
+    semester: 'semestr-1',
     title: 'Praktikum lektora',
     tags: ['Instructional Design', 'Educational Leadership', 'Learning Experience'],
     quote: '„Zajímavým momentem pro mě bylo, když jsem ostatním dávala rady, které jsem vlastně adresovala i sama sobě – proces hlubšího zamyšlení mě dovedl k uvědoměním, která jsem dříve přehlížela.“',
@@ -84,6 +147,7 @@ export const SUBJECTS = [
   },
   {
     id: 'portfoliovy-seminar',
+    semester: 'semestr-1',
     title: 'Portfoliový seminář',
     tags: ['WEB CODING', 'UX & AI', 'DIGITAL PORTFOLIO'],
     insightsTitle: 'Insights',
@@ -93,15 +157,67 @@ export const SUBJECTS = [
     visionTitle: 'Vision',
     vision: 'Tento předmět mi přinesl i nečekaný impuls v podobě **výběru tématu magisterské práce**. Zapojila jsem se do velmi zajímavého projektu, ze kterého mám sice zdravý respekt, ale nesmírně se na něj těším. Věřím, že moje diplomová práce nebude jen akademickým cvičením s literaturou, ale bude mít **dvojí efekt: hluboký rozvoj mých kompetencí a reálný, hmatatelný dopad v praxi**.',
     quote: 'Tvorba portfolia pro mě byla obrovskou technologickou výzvou, ale především zrcadlem, které mi ukázalo, kolik toho už mám za sebou a jaký reálný dopad může mít má práce.'
+  },
+  // Semestr 2
+  {
+    id: 'informacni-politika-a-management',
+    semester: 'semestr-2',
+    code: 'ISKM05',
+    title: 'Informační politika a management',
+    tags: ['#OtevřenáData', '#StrojováČitelnost', '#InformačníPolitika'],
+    insightsTitle: 'Klíčové poznatky a posun (Insights)',
+    insights: 'Jednotlivé přednášky mě zasáhly různou měrou, ale největší „aha efekt“ mi přineslo téma otevřených dat. Dříve jsem o nich věděla spíše obecně jako o zdroji informací, až tady jsem ale pochopila, proč a jak se publikují jako promyšlená best practice. Překvapilo mě, že stát vyžaduje strojovou čitelnost a otevřené standardy (např. Otevřené formální normy) místo statických souborů či „barevných excelů“. Zaujalo mě i jejich pozadí – koncept se zformoval v letech 2005–2009 na průsečíku hnutí Open Source, Open Access a Open Government (od Sebastopolských principů z roku 2007 a pětihvězdičkového schématu Tima Berners-Leeho přes evropské směrnice až po český zákon č. 106/1999 Sb. a Národní katalog otevřených dat).',
+    practiceTitle: 'Studijní přístup a práce s obsahem (Practice)',
+    practice: 'Abych se neztratila v množství nových pojmů a zkratek, vytvořila jsem si během semestru vlastní přehledné zápisy, ve kterých jsem si postupně rozklíčovala neznámou odbornou terminologii. Velmi mi pomohlo sestavit si základní strukturovaný přehled o tom, jak mají kvalitní otevřená data vypadat a jak fungují v českém kontextu, kde ovlivňují dění v obcích i politice a umožňují vznik praktických nástrojů (jako je Hlídač státu nebo Cityvizor).',
+    visionTitle: 'Prostor ke zlepšení a vize do budoucna (Vision)',
+    vision: 'V českém prostředí vidím u otevřených dat velký prostor ke zlepšení. Data sice existují, ale lidé i instituce často nevědí, co všechno v katalozích je, jak s tím pracovat a jak to dále zužitkovat. Do budoucna bych proto chtěla, aby se otevřená data i digitalizace posunuly od formálního plnění povinností ke skutečnému využívání v praxi – a to i skrze rozvoj datové gramotnosti, ke kterému chci ve své další praxi přispívat.',
+    quote: '„Otevřená data nejsou jen tabulka na webu – skutečnou hodnotu získávají až tehdy, když jsou strojově čitelná a lidé s nimi umějí pracovat.“'
+  },
+  {
+    id: 'semestr-2-slot-2',
+    semester: 'semestr-2',
+    code: 'SLOT 02',
+    title: 'Další předmět 2. semestru',
+    tags: ['#PřipravujeSe'],
+    isPlaceholder: true
+  },
+  {
+    id: 'semestr-2-slot-3',
+    semester: 'semestr-2',
+    code: 'SLOT 03',
+    title: 'Další předmět 2. semestru',
+    tags: ['#PřipravujeSe'],
+    isPlaceholder: true
+  },
+  {
+    id: 'semestr-2-slot-4',
+    semester: 'semestr-2',
+    code: 'SLOT 04',
+    title: 'Další předmět 2. semestru',
+    tags: ['#PřipravujeSe'],
+    isPlaceholder: true
+  },
+  {
+    id: 'semestr-2-slot-5',
+    semester: 'semestr-2',
+    code: 'SLOT 05',
+    title: 'Další předmět 2. semestru',
+    tags: ['#PřipravujeSe'],
+    isPlaceholder: true
+  },
+  {
+    id: 'semestr-2-slot-6',
+    semester: 'semestr-2',
+    code: 'SLOT 06',
+    title: 'Další předmět 2. semestru',
+    tags: ['#PřipravujeSe'],
+    isPlaceholder: true
   }
 ];
 
-export const HOTSPOTS = [
-  { id: 'semestr-1', letter: 'K', label: 'SEMESTR 1', delay: 0, isLocked: false },
-  { id: 'semestr-2', letter: 'I', label: 'SEMESTR 2', delay: 1, isLocked: true },
-  { id: 'semestr-3', letter: 'S', label: 'SEMESTR 3', delay: 2, isLocked: true },
-  { id: 'semestr-4', letter: 'K', label: 'SEMESTR 4', delay: 3, isLocked: true },
+export const HOTSPOTS: Hotspot[] = [
+  { id: 'semestr-1', letter: 'K', label: 'SEMESTR 1', title: 'Semester 1', delay: 0, isLocked: false },
+  { id: 'semestr-2', letter: 'I', label: 'SEMESTR 2', title: 'Semester 2', delay: 1, isLocked: false },
+  { id: 'semestr-3', letter: 'S', label: 'SEMESTR 3', title: 'Semester 3', delay: 2, isLocked: true },
+  { id: 'semestr-4', letter: 'K', label: 'SEMESTR 4', title: 'Semester 4', delay: 3, isLocked: true },
 ];
-
-export type Subject = typeof SUBJECTS[0];
-export type Hotspot = typeof HOTSPOTS[0];

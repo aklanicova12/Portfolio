@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, Lightbulb, Target, Star, BookOpen, Mic, Puzzle, Users, Heart, Cpu, FileText, ExternalLink, Network, Triangle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useRef, useState, useEffect } from 'react';
 import Footer from '../Footer';
-import { SUBJECTS, Subject } from '../../data/studyData';
+import { Subject } from '../../data/studyData';
 
 const renderFormattedText = (text: string | undefined) => {
   if (!text) return null;
@@ -17,6 +17,7 @@ const renderFormattedText = (text: string | undefined) => {
 
 interface SubjectDetailOverlayProps {
   selectedSubject: Subject;
+  semesterSubjects: Subject[];
   onClose: () => void;
   onSelectSubject: (subject: Subject) => void;
   onBackToSelection: () => void;
@@ -24,6 +25,7 @@ interface SubjectDetailOverlayProps {
 
 export const SubjectDetailOverlay = ({
   selectedSubject,
+  semesterSubjects,
   onClose,
   onSelectSubject,
   onBackToSelection
@@ -59,7 +61,7 @@ export const SubjectDetailOverlay = ({
     return () => {
       window.removeEventListener('resize', checkScroll);
     };
-  }, []);
+  }, [semesterSubjects.length, selectedSubject.id]);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
@@ -131,7 +133,7 @@ export const SubjectDetailOverlay = ({
               onScroll={checkScroll}
               className="flex items-center gap-3 md:gap-4 overflow-x-auto no-scrollbar scroll-smooth px-8 md:px-12 py-3 w-full"
             >
-              {SUBJECTS.map((subject) => (
+              {semesterSubjects.map((subject) => (
                 <button
                   key={subject.id}
                   onClick={() => onSelectSubject(subject)}
@@ -170,6 +172,11 @@ export const SubjectDetailOverlay = ({
               <div className="lg:col-span-5 space-y-10">
                 <div>
                   <div className="flex flex-wrap gap-2 mb-6">
+                    {selectedSubject.code && (
+                      <span className="inline-block px-4 py-1.5 rounded-full bg-purple-100/80 backdrop-blur-sm border border-purple-200 text-purple-700 text-xs font-sans uppercase tracking-wider font-bold shadow-sm">
+                        {selectedSubject.code}
+                      </span>
+                    )}
                     {selectedSubject.tags.map(tag => (
                       <span key={tag} className="inline-block px-4 py-1.5 rounded-full bg-white/50 backdrop-blur-sm border border-slate-200 hover:border-slate-300 text-slate-500 text-xs font-sans uppercase tracking-wider font-bold shadow-sm transition-colors">
                         {tag}
@@ -224,12 +231,16 @@ export const SubjectDetailOverlay = ({
                       {selectedSubject.quote}
                     </p>
                   </div>
-                ) : (
+                ) : selectedSubject.quote ? (
                   <div className="relative pl-8 py-2">
                     <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-blue-400 via-purple-400 to-pink-400 rounded-full"></div>
-                    <p className="font-display italic text-3xl text-slate-700 leading-relaxed">"{renderFormattedText(selectedSubject.quote)}"</p>
+                    <p className="font-display italic text-3xl text-slate-700 leading-relaxed">
+                      {selectedSubject.quote.startsWith('„')
+                        ? renderFormattedText(selectedSubject.quote)
+                        : <>"{renderFormattedText(selectedSubject.quote)}"</>}
+                    </p>
                   </div>
-                )}
+                ) : null}
               </div>
 
               {/* Right Column */}

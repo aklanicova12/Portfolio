@@ -1,17 +1,20 @@
 import { motion } from 'motion/react';
-import { ArrowLeft, BookOpen } from 'lucide-react';
+import { ArrowLeft, BookOpen, Lock } from 'lucide-react';
 import Footer from '../Footer';
-import { SUBJECTS, Subject } from '../../data/studyData';
+import { Subject } from '../../data/studyData';
 
 interface SubjectGridProps {
+  semesterId: string;
+  semesterTitle: string;
+  subjects: Subject[];
   onBack: () => void;
   onSelectSubject: (subject: Subject) => void;
 }
 
-export const SubjectGrid = ({ onBack, onSelectSubject }: SubjectGridProps) => {
+export const SubjectGrid = ({ semesterId, semesterTitle, subjects, onBack, onSelectSubject }: SubjectGridProps) => {
   return (
     <motion.div
-      key="semester1-view"
+      key={semesterId}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -30,24 +33,54 @@ export const SubjectGrid = ({ onBack, onSelectSubject }: SubjectGridProps) => {
         </button>
 
         <div className="mb-16">
-          <h1 className="font-headline text-5xl md:text-7xl font-bold text-white tracking-tight mb-4">Semester 1</h1>
+          <h1 className="font-headline text-5xl md:text-7xl font-bold text-white tracking-tight mb-4">{semesterTitle}</h1>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SUBJECTS.map((subject, index) => (
-            <motion.div
-              key={subject.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
-              onClick={() => onSelectSubject(subject)}
-              className="group bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-8 hover:bg-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer flex flex-col h-full justify-between"
-            >
-              <div className="mb-6">
-                <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-sans uppercase tracking-wider text-white/80 mb-4">
-                  {subject.tags[0]}
-                </span>
-                <h3 className="font-headline text-2xl font-bold text-white leading-tight mb-4">{subject.title}</h3>
+          {subjects.map((subject, index) => {
+            if (subject.isPlaceholder) {
+              return (
+                <motion.div
+                  key={subject.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
+                  className="bg-white/[0.03] backdrop-blur-lg border border-dashed border-white/15 rounded-3xl p-8 flex flex-col h-full justify-between opacity-75 cursor-default select-none"
+                >
+                  <div className="mb-6">
+                    <span className="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-sans uppercase tracking-wider text-white/50 mb-4">
+                      {subject.code || subject.tags[0]}
+                    </span>
+                    <h3 className="font-headline text-2xl font-bold text-white/55 leading-tight mb-3">
+                      {subject.title}
+                    </h3>
+                    <p className="font-sans text-sm text-white/35 leading-relaxed">
+                      Reflexe a klíčové poznatky budou doplněny v průběhu semestru.
+                    </p>
+                  </div>
+
+                  <div className="mt-auto pt-6 border-t border-white/10 flex items-center justify-between text-white/30">
+                    <span className="text-sm font-sans">Brzy k dispozici</span>
+                    <Lock size={15} />
+                  </div>
+                </motion.div>
+              );
+            }
+
+            return (
+              <motion.div
+                key={subject.id}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
+                onClick={() => onSelectSubject(subject)}
+                className="group bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-8 hover:bg-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer flex flex-col h-full justify-between"
+              >
+                <div className="mb-6">
+                  <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-sans uppercase tracking-wider text-white/80 mb-4">
+                    {subject.code || subject.tags[0]}
+                  </span>
+                  <h3 className="font-headline text-2xl font-bold text-white leading-tight mb-4">{subject.title}</h3>
 
                 {/* Book Inspiration Preview */}
                 {subject.bookInspiration && (
@@ -77,12 +110,13 @@ export const SubjectGrid = ({ onBack, onSelectSubject }: SubjectGridProps) => {
                 )}
               </div>
 
-              <div className="mt-auto pt-6 border-t border-white/10 flex items-center justify-between text-white/40 group-hover:text-white/80 transition-colors">
-                <span className="text-sm font-sans">View Reflection</span>
-                <ArrowLeft size={16} className="rotate-180" />
-              </div>
-            </motion.div>
-          ))}
+                <div className="mt-auto pt-6 border-t border-white/10 flex items-center justify-between text-white/40 group-hover:text-white/80 transition-colors">
+                  <span className="text-sm font-sans">View Reflection</span>
+                  <ArrowLeft size={16} className="rotate-180" />
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
       <Footer />
